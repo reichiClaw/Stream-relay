@@ -98,9 +98,9 @@ async def index(request: Request, username: Annotated[str, Depends(require_auth)
     settings = load_settings()
     status_info = await mediamtx_status()
     return templates.TemplateResponse(
+        request,
         "index.html",
         {
-            "request": request,
             "username": username,
             "settings": settings,
             "saved": saved,
@@ -157,9 +157,9 @@ async def update_settings(
         apply_settings(settings, restart=True)
     except (ValidationError, RuntimeError, ValueError) as exc:
         return templates.TemplateResponse(
+            request,
             "index.html",
             {
-                "request": request,
                 "username": username,
                 "settings": current,
                 "saved": None,
