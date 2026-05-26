@@ -1,0 +1,17 @@
+server_host: stream-relay.local
+stream_path: live
+publisher_user: publisher
+publisher_password: change-me-now
+allow_anonymous_playback: true
+enable_rtmp: true
+enable_rtsp: true
+enable_hls: true
+enable_webrtc: true
+rtmp_port: 1935
+rtsp_port: 8554
+hls_port: 8888
+webrtc_port: 8889
+webrtc_udp_port: 8189
+source_url:
+source_on_demand: false
+webrtc_additional_hosts: []

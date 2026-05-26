@@ -1,0 +1,60 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#stage,
+#video,
+#webrtc-frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+#video {
+  display: none;
+  object-fit: contain;
+  background: #000;
+}
+
+#webrtc-frame {
+  display: none;
+  border: 0;
+  background: #000;
+}
+
+#overlay {
+  position: fixed;
+  left: 2rem;
+  bottom: 2rem;
+  max-width: 42rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.72);
+  box-shadow: 0 1rem 4rem rgba(0, 0, 0, 0.45);
+}
+
+#overlay h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+#overlay p {
+  margin: 0.25rem 0;
+  color: #d8dee9;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}

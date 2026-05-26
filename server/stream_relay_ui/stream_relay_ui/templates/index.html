@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stream Relay Settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">MediaMTX relay</p>
+        <h1>Stream Relay Settings</h1>
+      </div>
+      <div class="user">Signed in as {{ username }}</div>
+    </header>
+
+    {% if saved %}
+      <div class="notice">Settings saved or command completed.</div>
+    {% endif %}
+
+    <main class="grid">
+      <section class="card">
+        <h2>Connection addresses</h2>
+        <p>Use these values after the relay service is installed and reachable on the LAN.</p>
+        <dl class="urls">
+          <dt>RTMP ingress</dt>
+          <dd><code>{{ settings.rtmp_url }}</code></dd>
+          <dt>OBS server</dt>
+          <dd><code>{{ settings.obs_server }}</code></dd>
+          <dt>OBS stream key</dt>
+          <dd><code>{{ settings.obs_stream_key }}</code></dd>
+          <dt>RTSP playback</dt>
+          <dd><code>{{ settings.rtsp_url }}</code></dd>
+          <dt>HLS playlist</dt>
+          <dd><code>{{ settings.hls_url }}</code></dd>
+          <dt>MediaMTX WebRTC page</dt>
+          <dd><code>{{ settings.webrtc_page_url }}</code></dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>MediaMTX status</h2>
+        {% if status.ok %}
+          <p class="ok">Control API is reachable.</p>
+          <pre>{{ status.paths | tojson(indent=2) }}</pre>
+        {% else %}
+          <p class="warn">Control API is not reachable: {{ status.error }}</p>
+        {% endif %}
+        <div class="actions">
+          <form method="post" action="/restart">
+            <button type="submit">Restart MediaMTX</button>
+          </form>
+          <form method="post" action="/render">
+            <button type="submit" class="secondary">Render config only</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card wide">
+        <h2>Relay configuration</h2>
+        <form method="post" action="/settings" class="settings-form">
+          <fieldset>
+            <legend>Public endpoint</legend>
+            <label>
+              Server host or IP
+              <input name="server_host" value="{{ settings.server_host }}" required>
+            </label>
+            <label>
+              Stream path
+              <input name="stream_path" value="{{ settings.stream_path }}" required>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Publishing credentials</legend>
+            <label>
+              Publisher user
+              <input name="publisher_user" value="{{ settings.publisher_user }}" required>
+            </label>
+            <label>
+              Publisher password
+              <input name="publisher_password" type="password" placeholder="Leave blank to keep current password">
+            </label>
+            <label class="check">
+              <input type="checkbox" name="allow_anonymous_playback" {% if settings.allow_anonymous_playback %}checked{% endif %}>
+              Allow anonymous playback on the LAN
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Protocols and ports</legend>
+            <label class="check">
+              <input type="checkbox" name="enable_rtmp" {% if settings.enable_rtmp %}checked{% endif %}>
+              RTMP ingress
+            </label>
+            <label>
+              RTMP port
+              <input name="rtmp_port" type="number" min="1" max="65535" value="{{ settings.rtmp_port }}">
+            </label>
+            <label class="check">
+              <input type="checkbox" name="enable_rtsp" {% if settings.enable_rtsp %}checked{% endif %}>
+              RTSP playback
+            </label>
+            <label>
+              RTSP port
+              <input name="rtsp_port" type="number" min="1" max="65535" value="{{ settings.rtsp_port }}">
+            </label>
+            <label class="check">
+              <input type="checkbox" name="enable_hls" {% if settings.enable_hls %}checked{% endif %}>
+              HLS playback
+            </label>
+            <label>
+              HLS port
+              <input name="hls_port" type="number" min="1" max="65535" value="{{ settings.hls_port }}">
+            </label>
+            <label class="check">
+              <input type="checkbox" name="enable_webrtc" {% if settings.enable_webrtc %}checked{% endif %}>
+              WebRTC playback
+            </label>
+            <label>
+              WebRTC HTTP port
+              <input name="webrtc_port" type="number" min="1" max="65535" value="{{ settings.webrtc_port }}">
+            </label>
+            <label>
+              WebRTC UDP port
+              <input name="webrtc_udp_port" type="number" min="1" max="65535" value="{{ settings.webrtc_udp_port }}">
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Optional upstream source</legend>
+            <p class="hint">Leave this blank when OBS, FFmpeg, or a camera publishes into the relay. Set it only if MediaMTX should pull from an existing RTSP/RTMP/HLS/SRT source.</p>
+            <label>
+              Source URL
+              <input name="source_url" value="{{ settings.source_url or '' }}" placeholder="rtsp://user:pass@camera.lan/stream">
+            </label>
+            <label class="check">
+              <input type="checkbox" name="source_on_demand" {% if settings.source_on_demand %}checked{% endif %}>
+              Connect to source only when a viewer is connected
+            </label>
+            <label>
+              WebRTC additional hosts, one per line
+              <textarea name="webrtc_additional_hosts" rows="4" placeholder="relay.example.com">{{ webrtc_additional_hosts_text }}</textarea>
+            </label>
+          </fieldset>
+
+          <button type="submit">Save settings and reload MediaMTX</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "streamName": "live",
+  "preferredMode": "hls",
+  "hlsUrl": "http://stream-relay.local:8888/live/index.m3u8",
+  "webrtcPageUrl": "http://stream-relay.local:8889/live",
+  "rtspUrl": "rtsp://stream-relay.local:8554/live",
+  "retrySeconds": 5,
+  "reloadAfterFailures": 30
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stream Kiosk Player</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main id="stage">
+      <video id="video" autoplay muted playsinline controls></video>
+      <iframe id="webrtc-frame" title="MediaMTX WebRTC player" allow="autoplay; fullscreen; camera; microphone"></iframe>
+      <section id="overlay">
+        <h1>Stream kiosk</h1>
+        <p id="status">Starting...</p>
+        <p id="details"></p>
+      </section>
+    </main>
+    <script src="/hls.min.js"></script>
+    <script src="/player.js"></script>
+  </body>
+</html>

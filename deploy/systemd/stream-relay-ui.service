@@ -1,0 +1,19 @@
+[Unit]
+Description=Stream relay settings UI
+After=network-online.target mediamtx.service
+Wants=network-online.target
+
+[Service]
+User=stream-relay-ui
+Group=stream-relay
+WorkingDirectory=/opt/stream-relay-ui
+EnvironmentFile=/etc/stream-relay/ui.env
+ExecStart=/opt/stream-relay-ui/venv/bin/uvicorn stream_relay_ui.main:app --host 0.0.0.0 --port 8080 --proxy-headers
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ReadWritePaths=/etc/stream-relay /etc/mediamtx
+
+[Install]
+WantedBy=multi-user.target
