@@ -1,0 +1,19 @@
+[Unit]
+Description=MediaMTX streaming relay
+Documentation=https://mediamtx.org/docs/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mediamtx
+Group=stream-relay
+ExecStart=/usr/local/bin/mediamtx /etc/mediamtx/mediamtx.yml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/etc/mediamtx /var/lib/mediamtx
+
+[Install]
+WantedBy=multi-user.target
